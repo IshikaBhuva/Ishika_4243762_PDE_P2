@@ -1,0 +1,6 @@
+pandas
+pyarrow
+openpyxl
+sqlalchemy
+python-dotenv
+matplotlib

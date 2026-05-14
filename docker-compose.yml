@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+
+  ingestion_service:
+    build: ./ingestion_service
+    container_name: ingestion_service
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python ingestion_service/ingest.py
+
+  processing_service:
+    build: ./processing_service
+    container_name: processing_service
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python processing_service/process.py
+    depends_on:
+      - ingestion_service
+
+  aggregation_service:
+    build: ./aggregation_service
+    container_name: aggregation_service
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python aggregation_service/aggregate.py
+    depends_on:
+      - processing_service
+
+  serving_service:
+    build: ./serving_service
+    container_name: serving_service
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python serving_service/serve.py
+    depends_on:
+      - aggregation_service
